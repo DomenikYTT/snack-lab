@@ -18,3 +18,11 @@ if not done: raise SystemExit("Keine Daten erzeugt")
 strip = lambda x: {k: x[k] for k in ("id", "name", "mc")}
 ok = [c for c in cobs if (out / f"pack-{c['id']}-off.json").exists()]
 (out / "versions.json").write_text(json.dumps({"updated": v["updated"], "cobblemon": [strip(c) for c in ok], "atm": [strip(a) for a in atms.values()]}))
+
+# Item-Icons aus der neuesten Cobblemon-Datei
+import io, zipfile
+z = zipfile.ZipFile(io.BytesIO(server.get(ok[0]["url"])))
+(out / "icons").mkdir()
+for n in z.namelist():
+    if n.startswith("assets/cobblemon/textures/item/") and n.endswith(".png"):
+        (out / "icons" / n.split("/")[-1]).write_bytes(z.read(n))
