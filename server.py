@@ -15,7 +15,7 @@ def versions():
     if f.exists() and time.time() - f.stat().st_mtime < 86400: return json.loads(f.read_text())
     try:
         out = {"updated": time.strftime("%d.%m.%Y %H:%M")}
-        for key, slug in (("cobblemon", "cobblemon"), ("atm", "all-the-mons")):
+        for key, slug in (("cobblemon", "cobblemon"), ("atm", "allthemons")):
             out[key] = [{"id": v["id"], "name": v["version_number"], "mc": v["game_versions"],
                          "url": next((x for x in v["files"] if x["primary"]), v["files"][0])["url"]}
                         for v in json.loads(get(f"https://api.modrinth.com/v2/project/{slug}/version"))
